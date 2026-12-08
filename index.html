@@ -37,32 +37,47 @@
           <button id="tabTrainer" onclick="switchLoginTab('trainer')" class="flex-1 py-2 text-center rounded-lg text-slate-500 hover:text-slate-800">Trainer HR</button>
         </div>
 
-        <form id="formPeserta" onsubmit="handleLoginPeserta(event)" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap</label>
-            <input type="text" id="inputNamaLengkap" required placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+        <form id="formPeserta" onsubmit="handleAuth(event)" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex text-xs font-bold bg-white rounded-lg p-1 border border-slate-200">
+            <button type="button" id="modeLogin" onclick="setAuthMode('login')" class="flex-1 py-1.5 rounded-md bg-sky-600 text-white">Masuk</button>
+            <button type="button" id="modeRegister" onclick="setAuthMode('register')" class="flex-1 py-1.5 rounded-md text-slate-500">Daftar</button>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Panggung / Alias (Klasemen)</label>
-            <input type="text" id="inputNamaPanggung" required placeholder="Contoh: Budi Pro / Ager" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
-            <p class="text-[10px] text-slate-500 mt-1">*Nama panggung ini yang akan muncul di Papan Klasemen Real &amp; Chat Duel.</p>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Divisi / Tim</label>
-            <select id="selectDivisi" required class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none bg-white">
-              <option value="">-- Pilih Divisi --</option>
-              <option value="Administrasi">Administrasi</option>
-              <option value="Radar Pulsa">Radar Pulsa</option>
-              <option value="Kenzie Komunika">Kenzie Komunika</option>
-            </select>
-          </div>
-          <details class="text-xs text-slate-500">
-            <summary class="cursor-pointer font-semibold text-sky-600">Opsi Duel Mandiri (Opsional)</summary>
-            <div class="mt-2">
-              <input type="text" id="inputRoomCode" placeholder="Kode Room (Contoh: ROOM1)" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+          <div id="regFields" class="space-y-3 hidden">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap</label>
+              <input type="text" id="inputNamaLengkap" placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+              <p class="text-[10px] text-slate-500 mt-1">*Tercetak di e-sertifikat. Tulis dengan benar; tidak dapat diubah sendiri.</p>
             </div>
-          </details>
-          <button type="submit" class="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-xl shadow-md transition">Mulai Arena Latihan</button>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Divisi / Tim</label>
+              <select id="selectDivisi" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none bg-white">
+                <option value="">-- Pilih Divisi --</option>
+                <option value="Administrasi">Administrasi</option>
+                <option value="Radar Pulsa">Radar Pulsa</option>
+                <option value="Kenzie Komunika">Kenzie Komunika</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Samaran</label>
+            <input type="text" id="inputNamaPanggung" autocomplete="username" placeholder="Contoh: Budi Pro" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+            <p class="text-[10px] text-slate-500 mt-1">*Hanya nama samaran, peringkat, dan poin yang tampil di klasemen.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">PIN (4-8 angka)</label>
+            <input type="password" inputmode="numeric" id="inputPin" autocomplete="current-password" placeholder="PIN rahasia" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+          </div>
+          <div id="regPin2" class="hidden">
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ulangi PIN</label>
+            <input type="password" inputmode="numeric" id="inputPin2" placeholder="Ketik PIN sekali lagi" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+          </div>
+          <div id="claimFields" class="hidden">
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap (akun lama)</label>
+            <input type="text" id="inputNamaLengkapClaim" placeholder="Sesuai data lama" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+          </div>
+          <p id="authMsg" class="text-xs font-semibold text-rose-600 hidden"></p>
+          <button id="btnAuth" type="submit" class="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-xl shadow-md transition">Masuk</button>
+          <p class="text-[10px] text-slate-500">Nilai dan progres tersimpan di server, jadi bisa dilanjutkan dari HP lain dengan nama samaran dan PIN yang sama.</p>
         </form>
 
         <form id="formTrainer" onsubmit="handleLoginTrainer(event)" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 hidden">
@@ -126,6 +141,7 @@
           <div id="resultEmoji" class="text-6xl animate-bounce">😍</div>
           <h2 id="resultTitle" class="text-xl font-bold text-slate-800">Sangat Baik!</h2>
           <p id="resultMsg" class="text-xs text-slate-500"></p>
+          <p id="resultSave" class="text-[11px] text-slate-500"></p>
           <div class="py-3 bg-slate-50 rounded-xl flex justify-around text-center">
             <div>
               <span class="text-[10px] text-slate-400 font-bold block uppercase">Skor Persen</span>
@@ -498,22 +514,26 @@
       ]
     };
 
-    const NEED_VER = 11;   // versi minimal backend Apps Script
+    const NEED_VER = 12;   // versi minimal backend Apps Script
     function checkVer(v) { document.getElementById("verWarn").classList.toggle("hidden", (v || 0) >= NEED_VER); }
     const LEVEL_PASS = { 1: 70, 2: 70, 3: 70, 4: 70, 5: 60, 6: 70 };   // nilai minimal lulus per level
     const LEVEL_TIMERS = { 1:120, 2:150, 3:360, 4:420, 5:600, 6:720 };
 
     // ---------- Helper ----------
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const passKey = l => `level_passed_${currentUser.namaLengkap}_${currentUser.namaPanggung}_${l}`;
 
     async function postJSON(payload) {
+      const body = (currentUser && currentUser.token) ? Object.assign({ token: currentUser.token }, payload) : payload;
       const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" }, // simple request, tanpa preflight CORS
-        body: JSON.stringify(payload)
+        body: JSON.stringify(body)
       });
-      return res.json();
+      const data = await res.json();
+      if (data && data.status === "unauthorized" && currentUser && currentUser.token) {
+        sessionStorage.clear(); alert("Sesi berakhir atau PIN telah diganti. Silakan masuk kembali."); location.reload();
+      }
+      return data;
     }
 
     function showView(viewId) {
@@ -530,7 +550,7 @@
 
     function fillIdentity() {
       document.getElementById("mapUserAlias").innerText = currentUser.namaPanggung;
-      document.getElementById("mapUserSub").innerText = `${currentUser.namaLengkap} • ${currentUser.divisi}`;
+      document.getElementById("mapUserSub").innerText = `${currentUser.namaLengkap} • ${currentUser.divisi} • ${progress ? progress.totalXP : 0} XP`;
     }
 
     // ---------- Init ----------
@@ -543,10 +563,13 @@
         currentUser = saved;
         if (currentUser.isTrainer) {
           showView("viewTrainer");
+        } else if (!currentUser.token) {
+          sessionStorage.clear(); currentUser = null; return;      // sesi lama tanpa PIN: minta masuk lagi
         } else {
           fillIdentity();
           showView("viewMap");
           renderLevelMap();
+          loadProgress().then(() => { fillIdentity(); renderLevelMap(); });   // progres selalu dari server
         }
         startHeartbeat();
       }
@@ -569,20 +592,73 @@
       }
     }
 
-    function handleLoginPeserta(e) {
-      e.preventDefault();
-      const namaLengkap = document.getElementById("inputNamaLengkap").value.trim();
-      const namaPanggung = document.getElementById("inputNamaPanggung").value.trim();
-      const divisi = document.getElementById("selectDivisi").value;
-      if (!namaLengkap || !namaPanggung || !divisi) return alert("Mohon lengkapi seluruh data!");
-      if (namaPanggung.toLowerCase() === TRAINER_ALIAS.toLowerCase()) return alert("Nama panggung ini tidak tersedia. Pilih nama lain.");
+    // ---------- Akun peserta (disimpan di server) ----------
+    let authMode = "login", progress = null;
+    const showAuthMsg = m => { const el = document.getElementById("authMsg"); el.innerText = m || ""; el.classList.toggle("hidden", !m); };
+    function setAuthMode(m) {
+      authMode = m;
+      const reg = m === "register";
+      document.getElementById("regFields").classList.toggle("hidden", !reg);
+      document.getElementById("regPin2").classList.toggle("hidden", !reg);
+      document.getElementById("claimFields").classList.add("hidden");
+      document.getElementById("modeLogin").className = "flex-1 py-1.5 rounded-md " + (reg ? "text-slate-500" : "bg-sky-600 text-white");
+      document.getElementById("modeRegister").className = "flex-1 py-1.5 rounded-md " + (reg ? "bg-sky-600 text-white" : "text-slate-500");
+      document.getElementById("btnAuth").innerText = reg ? "Daftar & Mulai" : "Masuk";
+      showAuthMsg("");
+    }
 
-      currentUser = { namaLengkap, namaPanggung, divisi, isTrainer: false };
+    async function handleAuth(e) {
+      e.preventDefault();
+      const g = id => document.getElementById(id).value.trim();
+      const alias = g("inputNamaPanggung"), pin = g("inputPin");
+      if (!alias || !pin) return showAuthMsg("Isi nama samaran dan PIN.");
+      if (alias.toLowerCase() === TRAINER_ALIAS.toLowerCase()) return showAuthMsg("Nama samaran ini tidak tersedia. Pilih nama lain.");
+      const payload = { action: "login", alias, pin };
+      if (authMode === "register") {
+        const nl = g("inputNamaLengkap"), dv = document.getElementById("selectDivisi").value;
+        if (!nl || !dv) return showAuthMsg("Lengkapi nama lengkap dan divisi.");
+        if (pin !== g("inputPin2")) return showAuthMsg("Ulangi PIN tidak sama.");
+        Object.assign(payload, { register: true, namaLengkap: nl, divisi: dv });
+      } else if (!document.getElementById("claimFields").classList.contains("hidden")) payload.namaLengkap = g("inputNamaLengkapClaim");
+      const btn = document.getElementById("btnAuth"), old = btn.innerText;
+      btn.disabled = true; btn.innerText = "Memeriksa...";
+      try {
+        const r = await postJSON(payload);
+        if (r.status === "success") startSession(r);
+        else if (r.status === "claim") { document.getElementById("claimFields").classList.remove("hidden"); showAuthMsg(r.message); }
+        else showAuthMsg(r.message || "Gagal masuk. Coba lagi.");
+      } catch (err) { showAuthMsg("Gagal terhubung ke server. Periksa koneksi lalu coba lagi."); }
+      btn.disabled = false; btn.innerText = old;
+    }
+
+    function startSession(r) {
+      currentUser = { namaLengkap: r.profile.namaLengkap, namaPanggung: r.profile.namaPanggung, divisi: r.profile.divisi, isTrainer: false, token: r.token };
+      progress = r.progress;
       sessionStorage.setItem("cs_user", JSON.stringify(currentUser));
-      fillIdentity();
-      showView("viewMap");
-      renderLevelMap();
-      startHeartbeat();
+      fillIdentity(); showView("viewMap"); renderLevelMap(); startHeartbeat();
+    }
+
+    async function loadProgress() {
+      try { const r = await postJSON({ action: "getProgress", namaPanggung: currentUser.namaPanggung }); if (r.progress) progress = r.progress; } catch (e) {}
+    }
+    const isPassed = l => !!(progress && progress.levels && progress.levels[l] && progress.levels[l].passed);
+    function applyLocalResult(l, pct) {      // tampilan langsung; nilai resmi tetap dari server
+      if (!progress) progress = { levels: {}, duels: 0, totalXP: 0 };
+      const x = progress.levels[l] || { best: 0, attempts: 0, passed: false };
+      x.best = Math.max(x.best, pct); x.attempts++; x.passed = x.best >= (LEVEL_PASS[l] || 70); progress.levels[l] = x;
+    }
+    async function saveLevelResult(level, pct) {
+      const el = document.getElementById("resultSave");
+      el.innerHTML = "⏳ Menyimpan nilai ke server...";
+      for (let t = 0; t < 3; t++) {
+        try {
+          const r = await postJSON({ action: "saveResult", namaPanggung: currentUser.namaPanggung, level, skorPct: pct });
+          if (r.status === "saved") { progress = r.progress; el.innerHTML = "✅ Nilai tersimpan di server"; fillIdentity(); return; }
+          if (r.status === "unauthorized") return;
+        } catch (e) {}
+        await new Promise(res => setTimeout(res, 1500 * (t + 1)));
+      }
+      el.innerHTML = `⚠️ Gagal menyimpan. <button onclick="saveLevelResult(${level}, ${pct})" class="underline font-bold">Coba lagi</button>`;
     }
 
     async function handleLoginTrainer(e) {
@@ -624,7 +700,7 @@
       const container = document.getElementById("levelPathContainer");
       container.innerHTML = "";
       for (let l = 1; l <= 6; l++) {
-        const isUnlocked = l === 1 || localStorage.getItem(passKey(l - 1));
+        const isUnlocked = l === 1 || isPassed(l - 1);
         const card = document.createElement("div");
         card.className = `p-4 rounded-xl border flex items-center justify-between transition ${isUnlocked ? 'bg-white border-slate-200 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-60'}`;
         card.innerHTML = `
@@ -632,7 +708,7 @@
             <div class="w-10 h-10 rounded-xl ${isUnlocked ? 'bg-sky-100 text-sky-700' : 'bg-slate-200 text-slate-400'} flex items-center justify-center font-black text-sm">${l}</div>
             <div>
               <h4 class="font-bold text-xs text-slate-800">Level ${l}</h4>
-              <p class="text-[10px] text-slate-500">${getLevelName(l)} • min ${LEVEL_PASS[l]}%</p>
+              <p class="text-[10px] text-slate-500">${getLevelName(l)} • min ${LEVEL_PASS[l]}%${progress && progress.levels && progress.levels[l] && progress.levels[l].best ? ' • terbaik ' + progress.levels[l].best + '%' : ''}</p>
             </div>
           </div>
           ${isUnlocked ? `<button onclick="startLevel(${l})" class="px-3 py-1.5 bg-sky-600 text-white font-bold text-xs rounded-lg shadow-sm">Mulai</button>` : `<i class="fa-solid fa-lock text-slate-400 text-sm"></i>`}
@@ -785,10 +861,7 @@
       else if (pct < 70) { emoji = "😐"; title = passed ? "Lulus" : "Belum Lulus"; }
       else if (pct < 85) { emoji = "🙂"; title = "Lulus, Baik"; }
 
-      if (passed) {
-        localStorage.setItem(passKey(currentLevel), "true");
-        triggerConfetti();
-      }
+      if (passed) triggerConfetti();
 
       document.getElementById("resultEmoji").innerText = emoji;
       document.getElementById("resultTitle").innerText = title;
@@ -799,21 +872,14 @@
         : `Belum lulus. Capai minimal ${LEVEL_PASS[currentLevel] || 70}% untuk membuka level berikutnya.`;
       document.getElementById("btnResultNext").innerText = (passed && currentLevel < 6) ? "Lanjut ke Level Berikutnya" : "Kembali ke Peta";
 
-      postJSON({
-        action: "saveResult",
-        namaLengkap: currentUser.namaLengkap,
-        namaPanggung: currentUser.namaPanggung,
-        divisi: currentUser.divisi,
-        level: currentLevel,
-        xp: xp,
-        skorPct: pct
-      }).catch(() => {});
+      applyLocalResult(currentLevel, pct);
+      saveLevelResult(currentLevel, pct);
 
       showView("viewResult");
     }
 
     function goToNextLevelOrMap() {
-      if (currentLevel < 6 && localStorage.getItem(passKey(currentLevel))) {
+      if (currentLevel < 6 && isPassed(currentLevel)) {
         startLevel(currentLevel + 1);
       } else {
         showView("viewMap");
@@ -836,37 +902,20 @@
     function openLeaderboard() {
       document.getElementById("modalLeaderboard").classList.remove("hidden");
       const list = document.getElementById("leaderboardList");
-      list.innerHTML = `<p class="text-center text-slate-400 py-4">Memuat data klasemen real...</p>`;
-
+      list.innerHTML = `<p class="text-center text-slate-400 py-4">Memuat klasemen...</p>`;
       fetch(`${CONFIG.APPS_SCRIPT_URL}?action=getLeaderboard`)
         .then(res => res.json())
         .then(data => {
-          list.innerHTML = "";
-          if (!Array.isArray(data) || data.length === 0) {
-            list.innerHTML = `<p class="text-center text-slate-400 py-4">Belum ada data klasemen.</p>`;
-            return;
-          }
-          data.forEach((item, idx) => {
-            const row = document.createElement("div");
-            row.className = "flex items-center justify-between p-2 bg-slate-50 rounded-lg text-xs";
-            row.innerHTML = `
-              <div class="flex items-center gap-2">
-                <span class="font-black text-slate-400 w-4">${idx + 1}</span>
-                <div>
-                  <strong class="text-slate-800 block">${esc(item.namaPanggung)}</strong>
-                  <span class="text-[10px] text-slate-500">${esc(item.namaLengkap)} • ${esc(item.divisi)}</span>
-                </div>
-              </div>
-              <div class="text-right">
-                <span class="font-bold text-sky-600 block">${esc(item.totalXP)} XP</span>
-                <span class="text-[10px] text-emerald-600 font-bold">${esc(item.skorPct)}% CSAT</span>
-              </div>`;
-            list.appendChild(row);
-          });
+          if (!Array.isArray(data) || data.length === 0) { list.innerHTML = `<p class="text-center text-slate-400 py-4">Belum ada data klasemen.</p>`; return; }
+          let rank = 0, prev = null;
+          const rows = data.map((it, i) => { if (it.totalXP !== prev) { rank = i + 1; prev = it.totalXP; } return { rank, alias: it.namaPanggung, xp: it.totalXP }; });
+          const me = currentUser ? String(currentUser.namaPanggung).toLowerCase() : "";
+          const mine = rows.find(r => String(r.alias).toLowerCase() === me);
+          const medal = r => r === 1 ? "🥇" : r === 2 ? "🥈" : r === 3 ? "🥉" : "#" + r;
+          list.innerHTML = (mine ? `<div class="text-center text-xs font-bold text-sky-700 bg-sky-50 rounded-lg p-2">Peringkat kamu: ${medal(mine.rank)} • ${esc(mine.xp)} poin</div>` : "")
+            + rows.map(r => `<div class="flex items-center justify-between p-2 rounded-lg text-xs ${String(r.alias).toLowerCase() === me ? 'bg-sky-100 border border-sky-300' : 'bg-slate-50'}"><div class="flex items-center gap-2"><span class="font-black text-slate-500 w-8">${medal(r.rank)}</span><strong class="text-slate-800">${esc(r.alias)}</strong></div><span class="font-bold text-sky-600">${esc(r.xp)} poin</span></div>`).join("");
         })
-        .catch(() => {
-          list.innerHTML = `<p class="text-center text-rose-500 py-4">Gagal memuat klasemen.</p>`;
-        });
+        .catch(() => { list.innerHTML = `<p class="text-center text-rose-500 py-4">Gagal memuat klasemen.</p>`; });
     }
 
     function closeLeaderboard() {
@@ -880,7 +929,7 @@
     }
     function sendBeat() {
       if (!currentUser) return;
-      fetch(`${CONFIG.APPS_SCRIPT_URL}?action=heartbeat&nama=${encodeURIComponent(currentUser.namaPanggung)}&namaLengkap=${encodeURIComponent(currentUser.namaLengkap)}&tim=${encodeURIComponent(currentUser.divisi)}`, { keepalive: true }).catch(() => {});
+      fetch(`${CONFIG.APPS_SCRIPT_URL}?action=heartbeat&nama=${encodeURIComponent(currentUser.namaPanggung)}&namaLengkap=${encodeURIComponent(currentUser.namaLengkap)}&tim=${encodeURIComponent(currentUser.divisi)}&token=${encodeURIComponent(currentUser.token || "")}`, { keepalive: true }).catch(() => {});
     }
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && currentUser) { sendBeat(); keepAwake(); } });
     window.addEventListener("online", sendBeat);
@@ -1065,7 +1114,7 @@
       $("reviewBody").innerHTML = `<p class="text-center text-amber-200/70 py-6">Memuat review duel...</p>`;
       $("modalReview").classList.remove("hidden");
       try {
-        const d = await (await fetch(`${CONFIG.APPS_SCRIPT_URL}?action=getDuelReview&nama=${encodeURIComponent(me())}`)).json();
+        const d = await (await fetch(`${CONFIG.APPS_SCRIPT_URL}?action=getDuelReview&nama=${encodeURIComponent(me())}&token=${encodeURIComponent(currentUser.token || "")}`)).json();
         $("reviewBody").innerHTML = d.duels && d.duels.length
           ? d.duels.map(x => `<details class="bg-black/30 rounded-lg p-2"><summary class="cursor-pointer text-xs font-bold text-amber-300">⚔️ ${esc(x.room)} • ${fdate(x.ts)}</summary><div class="mt-2 space-y-3">${x.rounds.map(rv => roundReviewHtml(rv)).join("")}</div></details>`).join("")
           : `<p class="text-center text-amber-200/70 py-6">Belum ada duel yang selesai.</p>`;
@@ -1213,7 +1262,7 @@
     let onlinePoll = null;
     function startOnlinePoll() {
       clearInterval(onlinePoll);
-      const go = () => fetch(`${CONFIG.APPS_SCRIPT_URL}?action=getOnlineUsers`).then(r => r.json()).then(d => {
+      const go = () => postJSON({ action: "getOnlineUsers", pin: sessionStorage.getItem("cs_pin") }).then(d => {
         checkVer(d.ver);
         const u = d.users || [];
         const html = `<div class="font-bold text-slate-700">👥 Peserta online (${u.length})</div>` + (u.length
@@ -1257,22 +1306,77 @@
       const pass = l => (hrData.levelPass || {})[l] || 70;
       const rate = l => { const a = list.filter(p => p.levels[l]); return a.length ? Math.round(a.filter(p => p.levels[l].best >= pass(l)).length / a.length * 100) + "%" : "-"; };
       const head = [1, 2, 3, 4, 5, 6].map(l => `<th class="px-2 py-1" title="${esc(getLevelName(l))}">L${l}<div class="font-normal text-[9px] text-slate-400">${rate(l)} lulus</div></th>`).join("");
-      const detail = p => `<tr><td colspan="11" class="bg-slate-50 p-3 text-[11px] space-y-2"><div class="font-bold text-slate-700">Detail Level</div>
+      const detail = p => `<tr><td colspan="12" class="bg-slate-50 p-3 text-[11px] space-y-2"><div class="font-bold text-slate-700">Detail Level</div>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-2">${[1, 2, 3, 4, 5, 6].map(l => { const x = p.levels[l];
-          return x ? `<div class="border rounded-lg p-2 bg-white"><b>Level ${l}</b> ${esc(getLevelName(l))}<br>Terbaik <b class="${x.best >= pass(l) ? 'text-emerald-600' : 'text-rose-600'}">${x.best}%</b> ${x.best >= pass(l) ? "✓ lulus" : "✗ belum lulus"}<br>${x.attempts} percobaan • ${x.xp} XP<br><span class="text-slate-400">${fdate(x.last)}</span></div>`
+          return x ? `<div class="border rounded-lg p-2 bg-white"><b>Level ${l}</b> ${esc(getLevelName(l))}<br>Terbaik <b class="${x.best >= pass(l) ? 'text-emerald-600' : 'text-rose-600'}">${x.best}%</b> ${x.best >= pass(l) ? "✓ lulus" : "✗ belum lulus"}<br>${x.attempts} percobaan • ${x.xp} XP<br><span class="text-slate-400">${fdate(x.last)}</span><div class="flex gap-1 pt-1"><button onclick="hrSetLevel(${p._i},${l})" class="px-1.5 py-0.5 bg-sky-100 text-sky-700 rounded">✎ Ubah</button><button onclick="hrDelLevel(${p._i},${l})" class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded">🗑 Hapus</button></div></div>`
                    : `<div class="border rounded-lg p-2 bg-white text-slate-400"><b>Level ${l}</b> belum dikerjakan</div>`; }).join("")}</div>
         <div class="font-bold text-slate-700">Duel Arena</div>
-        ${p.duels.length ? p.duels.map(d => `<div>⚔️ ${esc(d.id)} — skor <b>${d.score}%</b> • ${d.xp} XP • <span class="text-slate-400">${fdate(d.ts)}</span></div>`).join("") : `<div class="text-slate-400">Belum ada duel.</div>`}
+        ${p.duels.length ? p.duels.map(d => `<div>⚔️ ${esc(d.id)} — skor <b>${d.score}%</b> • ${d.xp} XP • <span class="text-slate-400">${fdate(d.ts)}</span> <button data-id="${esc(d.id)}" onclick="hrDuel(${p._i},this.dataset.id,'set')" class="px-1.5 bg-sky-100 text-sky-700 rounded">✎</button> <button data-id="${esc(d.id)}" onclick="hrDuel(${p._i},this.dataset.id,'del')" class="px-1.5 bg-rose-100 text-rose-700 rounded">🗑</button></div>`).join("") : `<div class="text-slate-400">Belum ada duel.</div>`}
+        ${p.cert ? `<div>🎓 Sertifikat ${esc(p.cert.nomor)} • kode ${esc(p.cert.kode)} • nilai ${esc(p.cert.nilai)} (${esc(p.cert.predikat)}) <button onclick="hrRevoke(${p._i})" class="px-1.5 bg-rose-100 text-rose-700 rounded">Cabut</button></div>` : ""}
         <div class="text-slate-500">XP: level ${p.levelXP} + duel ${p.duelXP} = <b>${p.totalXP}</b> • Aktivitas terakhir ${fdate(p.lastActive)}</div></td></tr>`;
       const rows = list.map(p => {
         const medal = p._i === 0 ? "🥇" : p._i === 1 ? "🥈" : p._i === 2 ? "🥉" : p._i + 1;
         const cells = [1, 2, 3, 4, 5, 6].map(l => { const x = p.levels[l]; return x ? `<td class="px-2 py-1.5 text-center font-bold ${x.best >= pass(l) ? 'text-emerald-600' : 'text-rose-600'}">${x.best}%</td>` : `<td class="px-2 py-1.5 text-center text-slate-300">–</td>`; }).join("");
         return `<tr onclick="toggleHR(${p._i})" class="border-t cursor-pointer hover:bg-sky-50"><td class="px-2 py-1.5 font-black text-slate-500">${medal}</td>
-          <td class="px-2 py-1.5"><div class="font-bold text-slate-800">${esc(p.namaPanggung)}</div><div class="text-[10px] text-slate-500">${esc(p.namaLengkap)} • ${esc(p.divisi)}</div></td>${cells}
+          <td class="px-2 py-1.5"><div class="font-bold text-slate-800">${esc(p.namaPanggung)}${p.hasPin ? "" : ' <span class="text-[9px] font-semibold text-amber-600">(belum PIN)</span>'}</div><div class="text-[10px] text-slate-500">${esc(p.namaLengkap)} • ${esc(p.divisi)}</div></td>${cells}
           <td class="px-2 py-1.5 text-center">${p.duels.length ? `<b>${p.avgDuel}%</b><div class="text-[9px] text-slate-400">${p.duels.length} duel</div>` : "–"}</td>
-          <td class="px-2 py-1.5 text-right font-black text-sky-700 whitespace-nowrap">${p.totalXP} XP</td></tr>${hrOpen[p._i] ? detail(p) : ""}`;
+          <td class="px-2 py-1.5 text-right font-black text-sky-700 whitespace-nowrap">${p.totalXP} XP</td><td class="px-2 py-1.5 whitespace-nowrap"><button onclick="event.stopPropagation();hrEdit(${p._i})" title="Edit data peserta">✏️</button> <button onclick="event.stopPropagation();hrResetPin(${p._i})" title="Reset PIN">🔑</button> <button onclick="event.stopPropagation();hrDelete(${p._i})" title="Hapus peserta">🗑️</button></td></tr>${hrOpen[p._i] ? detail(p) : ""}`;
       }).join("");
-      $("hrTable").innerHTML = `<table class="w-full text-xs"><thead class="text-slate-500 text-left"><tr><th class="px-2 py-1">#</th><th class="px-2 py-1">Peserta</th>${head}<th class="px-2 py-1 text-center">Duel</th><th class="px-2 py-1 text-right">Total</th></tr></thead><tbody>${rows}</tbody></table>`;
+      $("hrTable").innerHTML = `<table class="w-full text-xs"><thead class="text-slate-500 text-left"><tr><th class="px-2 py-1">#</th><th class="px-2 py-1">Peserta</th>${head}<th class="px-2 py-1 text-center">Duel</th><th class="px-2 py-1 text-right">Total</th><th class="px-2 py-1 text-center">Aksi</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    // --- Admin HR: edit / hapus data peserta ---
+    async function hrAdmin(payload) {
+      try {
+        const r = await postJSON(Object.assign({ action: "hrAdmin", pin: sessionStorage.getItem("cs_pin") }, payload));
+        if (r.status !== "success") { alert(r.message || "Gagal: " + r.status); return null; }
+        hrOpen = {}; await loadHRDashboard(true); return r;
+      } catch (e) { alert("Gagal menghubungi server."); return null; }
+    }
+    const hrP = i => hrData.participants[i];
+    async function hrEdit(i) {
+      const p = hrP(i);
+      const nl = prompt("Nama lengkap (tercetak di sertifikat):", p.namaLengkap); if (nl === null) return;
+      const al = prompt("Nama samaran / alias (unik, tampil di klasemen):", p.namaPanggung); if (al === null) return;
+      const dv = prompt("Divisi (Administrasi / Radar Pulsa / Kenzie Komunika):", p.divisi); if (dv === null) return;
+      if (await hrAdmin({ op: "updateParticipant", alias: p.namaPanggung, namaLengkap: nl, newAlias: al, divisi: dv })) alert("Data peserta diperbarui.");
+    }
+    async function hrResetPin(i) {
+      const p = hrP(i);
+      if (!confirm(`Reset PIN "${p.namaPanggung}"? PIN lama tidak berlaku dan peserta harus masuk ulang.`)) return;
+      const r = await hrAdmin({ op: "resetPin", alias: p.namaPanggung });
+      if (r) prompt(`PIN baru untuk ${p.namaPanggung} (salin lalu sampaikan ke peserta):`, r.pin);
+    }
+    async function hrDelete(i) {
+      const p = hrP(i);
+      const t = prompt(`Menghapus peserta beserta SEMUA nilai dan sertifikatnya. Tidak bisa dibatalkan.\nKetik alias "${p.namaPanggung}" untuk melanjutkan:`);
+      if (t === null) return;
+      if (t.trim().toLowerCase() !== p.namaPanggung.toLowerCase()) return alert("Alias tidak cocok. Penghapusan dibatalkan.");
+      if (await hrAdmin({ op: "deleteParticipant", alias: p.namaPanggung })) alert("Peserta dihapus.");
+    }
+    async function hrSetLevel(i, l) {
+      const p = hrP(i), v = prompt(`Nilai baru Level ${l} untuk ${p.namaPanggung} (0-100). Semua percobaan lama diganti satu nilai ini:`, p.levels[l] ? p.levels[l].best : 0);
+      if (v === null) return;
+      const n = Math.round(Number(v));
+      if (!(n >= 0 && n <= 100)) return alert("Nilai harus 0 sampai 100.");
+      await hrAdmin({ op: "setResult", alias: p.namaPanggung, level: l, pct: n });
+    }
+    async function hrDelLevel(i, l) {
+      const p = hrP(i);
+      if (confirm(`Hapus semua percobaan Level ${l} milik ${p.namaPanggung}?`)) await hrAdmin({ op: "deleteResult", alias: p.namaPanggung, level: l });
+    }
+    async function hrDuel(i, id, act) {
+      const p = hrP(i), d = p.duels.find(x => x.id === id);
+      if (act === "del") { if (confirm(`Hapus hasil ${id} milik ${p.namaPanggung}?`)) await hrAdmin({ op: "deleteResult", alias: p.namaPanggung, level: id }); return; }
+      const v = prompt(`Skor baru ${id} (0-100):`, d ? d.score : 0);
+      if (v === null) return;
+      const n = Math.round(Number(v));
+      if (!(n >= 0 && n <= 100)) return alert("Nilai harus 0 sampai 100.");
+      await hrAdmin({ op: "setResult", alias: p.namaPanggung, level: id, pct: n });
+    }
+    async function hrRevoke(i) {
+      const p = hrP(i);
+      if (confirm(`Cabut e-sertifikat milik ${p.namaPanggung}? Kode verifikasinya menjadi tidak valid.`)) await hrAdmin({ op: "revokeCertificate", alias: p.namaPanggung });
     }
 
     function exportHRCsv() {
